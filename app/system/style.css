@@ -1,0 +1,36 @@
+* { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+body {
+    background: #0a0e14;
+    color: #e2e8f0;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    padding: 16px;
+    height: 100vh;
+    overflow: hidden;
+}
+.sys-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    height: 100%;
+}
+.sys-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.sys-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #94a3b8;
+    margin-bottom: 6px;
+}
+.sys-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #38bdf8;
+}
