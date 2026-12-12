@@ -1,163 +1,78 @@
-* { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
-
-body {
-    background-color: #000000;
-    color: #e2e8f0;
-    font-family: 'Segoe UI', system-ui, sans-serif;
-    width: 100vw;
-    height: 100vh;
-    overflow: hidden;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-#root-container {
-    display: flex;
-    width: 100%;
-    height: 100%;
+html, body {
+  width: 100%;
+  height: 100%;
+  background: #0c1017;
+  color: #e6edf3;
+  font-family: system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+  user-select: none;
 }
 
-/* --- COLONNA SINISTRA: DESKTOP --- */
-#desktop-workspace {
-    width: 50%;
-    height: 100%;
-    padding: 32px;
-    display: flex;
-    flex-direction: column;
-    border-right: 1px solid rgba(255, 255, 255, 0.08);
-    background: #000000;
+.launcher {
+  width: 100%;
+  height: 100%;
+  padding: 28px;
 }
 
-.desktop-header {
-    font-size: 0.8rem;
-    font-weight: 800;
-    letter-spacing: 2px;
-    color: #38bdf8;
-    margin-bottom: 24px;
+.apps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: 24px;
+  align-items: start;
 }
 
-.icons-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
+.desktop-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 8px;
+  border-radius: 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
 }
 
-.app-icon {
-    width: 120px;
-    height: 110px;
-    background: rgba(20, 24, 33, 0.6);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 14px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: all 0.2s ease;
+.desktop-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(148, 163, 184, 0.2);
 }
 
-.app-icon:hover {
-    background: rgba(30, 41, 59, 0.8);
-    border-color: #38bdf8;
-    transform: translateY(-2px);
+.desktop-icon {
+  width: 76px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.icon-title {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 1px;
-    color: #f1f5f9;
-    margin-top: 8px;
+.desktop-icon img,
+.desktop-icon svg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
-.icon-subtitle {
-    font-size: 0.6rem;
-    color: #94a3b8;
-    margin-top: 4px;
+.desktop-label {
+  max-width: 120px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+  color: #e6edf3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-/* --- COLONNA DESTRA: PILA APPLICAZIONI --- */
-#app-stack {
-    width: 50%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    background: #05070a;
-}
-
-.welcome-screen {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    color: #475569;
-    text-align: center;
-    padding: 24px;
-}
-
-.welcome-title {
-    font-size: 0.9rem;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    margin-bottom: 6px;
-}
-
-.welcome-subtitle {
-    font-size: 0.75rem;
-}
-
-/* Finestra App nella Pila (Flex dinamico) */
-.app-window {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    background: #0a0e14;
-    transition: box-shadow 0.2s ease;
-    overflow: hidden;
-}
-
-.app-window.active {
-    box-shadow: inset 3px 0 0 #38bdf8;
-    background: #0d131d;
-}
-
-.app-header {
-    height: 36px;
-    background: rgba(255, 255, 255, 0.02);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 16px;
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 1px;
-    color: #94a3b8;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.app-close-btn {
-    cursor: pointer;
-    color: #ef4444;
-    font-weight: bold;
-}
-
-.app-iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
-    background: transparent;
-}
-
-.icon-svg-container {
-    width: 32px;
-    height: 32px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 8px;
-}
-
-.icon-svg-container svg {
-    width: 100%;
-    height: 100%;
+.empty-msg {
+  color: #8b9bb4;
+  font-size: 14px;
 }

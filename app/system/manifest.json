@@ -1,8 +1,0 @@
-{
-    "id": "system",
-    "title": "SYSTEM",
-    "version": "1.0",
-    "description": "Monitor risorse hardware",
-    "icon": "icon.svg",
-    "window_size": { "width": 600, "height": 400 }
-}

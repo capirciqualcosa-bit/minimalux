@@ -1,0 +1,9 @@
+{
+    "id": "clock",
+    "title": "Clock",
+    "version": "1.0",
+    "description": "Orologio e calendario",
+    "icon": "icon.svg",
+    "icon_behavior": "live",
+    "mode": "windowed"
+}

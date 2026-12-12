@@ -1,0 +1,9 @@
+{
+  "id": "test",
+  "title": "system test",
+  "version": "1.0",
+  "description": "App di prova in finestra con info di sistema",
+  "icon": "icon.svg",
+  "icon_behavior": "live",
+  "mode": "windowed"
+}

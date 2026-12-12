@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Clock & Calendar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="window-frame">
+        <header class="titlebar">
+            <span class="title">CLOCK</span>
+            <button id="btn-close" class="btn-close" type="button" title="Chiudi app">✕</button>
+        </header>
+        <div class="clock-container">
+            <div id="digital-time" class="digital-time">--:--:--</div>
+            <div id="digital-date" class="digital-date">Caricamento...</div>
+            <div class="calendar-grid" id="calendar-grid">
+                <!-- Generato via JS -->
+            </div>
+        </div>
+    </div>
+    <script type="module" src="app.js"></script>
+</body>
+</html>

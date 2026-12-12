@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.5">
+    <!-- Campanelle e sostegni sveglia vintage -->
+    <path d="M18 4l2 2M6 4L4 6M12 2v1"></path>
+    <!-- Corpo sveglia -->
+    <circle cx="12" cy="13" r="8"></circle>
+    <!-- Lancetta Ore (più corta, punta in alto) -->
+    <line id="svg-hour" x1="12" y1="13" x2="12" y2="9" transform="rotate(0 12 13)" />
+    <!-- Lancetta Minuti (più lunga e sottile, punta in alto) -->
+    <line id="svg-minute" x1="12" y1="13" x2="12" y2="6" transform="rotate(0 12 13)" stroke-width="1" />
+    <!-- Perno centrale -->
+    <circle cx="12" cy="13" r="0.8" fill="#38bdf8" />
+</svg>

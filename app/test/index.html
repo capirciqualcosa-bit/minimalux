@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="window-frame">
+    <header class="titlebar">
+      <span class="title">SYSTEM TEST — WINDOWED</span>
+      <button id="btn-close" class="btn-close" type="button" title="Chiudi app">✕</button>
+    </header>
+    <main class="content">
+      <div class="row"><span>Host</span><strong id="hostname">-</strong></div>
+      <div class="row"><span>Kernel</span><strong id="kernel">-</strong></div>
+      <div class="row"><span>Uptime</span><strong id="uptime">-</strong></div>
+      <div class="row"><span>Load (1/5/15m)</span><strong id="load">-</strong></div>
+      <div class="row"><span>Memoria</span><strong id="memory">-</strong></div>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

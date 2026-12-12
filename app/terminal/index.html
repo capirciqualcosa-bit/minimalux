@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Terminal — Minimalux</title>
+  <style>
+    :root {
+      --bg: #0e1116;
+      --panel: #161b22;
+      --border: #2a323d;
+      --fg: #e6edf3;
+      --muted: #8b949e;
+      --accent: #3fb950;
+      --warn: #d29922;
+      --err: #f85149;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 14px;
+      overflow: hidden;
+    }
+    .window-frame {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+    }
+    .titlebar {
+      height: 38px;
+      padding: 0 10px 0 14px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .title {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--fg);
+    }
+    .btn-close {
+      width: 26px;
+      height: 26px;
+      border: 1px solid #475569;
+      border-radius: 4px;
+      background: #21262d;
+      color: var(--fg);
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn-close:hover {
+      background: #991b1b;
+      border-color: var(--err);
+    }
+    .wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 10px;
+      gap: 8px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 8px;
+    }
+    .toolbar button {
+      background: #21262d;
+      color: var(--fg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 4px 8px;
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .toolbar button:hover { border-color: var(--muted); }
+    .toolbar .danger { border-color: rgba(248,81,73,.5); color: #ffa198; }
+    .status {
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    #out {
+      flex: 1;
+      min-height: 0;
+      margin: 0;
+      padding: 10px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.4;
+    }
+    .err { color: var(--err); }
+    .meta { color: var(--muted); }
+    form.bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+    }
+    .prompt { color: var(--accent); user-select: none; }
+    #cmd {
+      flex: 1;
+      background: transparent;
+      border: 0;
+      outline: 0;
+      color: var(--fg);
+      font: inherit;
+    }
+    button.run {
+      background: #1f6feb;
+      color: #fff;
+      border: 0;
+      border-radius: 4px;
+      padding: 6px 12px;
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button.run:disabled { opacity: .5; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <div class="window-frame">
+    <header class="titlebar">
+      <span class="title">TERMINAL</span>
+      <button id="btn-close" class="btn-close" type="button" title="Chiudi app">✕</button>
+    </header>
+
+    <div class="wrap">
+      <div class="toolbar">
+        <button type="button" data-cmd="uptime && free -h">uptime &amp; ram</button>
+        <button type="button" data-cmd="df -h /">disco /</button>
+        <button type="button" data-cmd="ls -la">ls -la</button>
+        <button type="button" id="clearBtn">pulisci</button>
+        <button type="button" id="stopBtn" class="danger" disabled>stop</button>
+        <span id="status" class="status">pronto</span>
+      </div>
+
+      <pre id="out"></pre>
+
+      <form id="form" class="bar">
+        <span class="prompt">$</span>
+        <input id="cmd" type="text" autocomplete="off" spellcheck="false" placeholder="es. ls -la, mkdir prova, apt update -y..." autofocus />
+        <button id="runBtn" class="run" type="submit">Esegui</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const out = document.getElementById("out");
+    const form = document.getElementById("form");
+    const cmdInput = document.getElementById("cmd");
+    const runBtn = document.getElementById("runBtn");
+    const stopBtn = document.getElementById("stopBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const closeBtn = document.getElementById("btn-close");
+    const statusEl = document.getElementById("status");
+
+    const history = [];
+    let histIdx = -1;
+    let running = false;
+    let abortCtrl = null;
+
+    function appendLine(text, cls = "") {
+      const span = document.createElement("span");
+      if (cls) span.className = cls;
+      span.textContent = text;
+      out.appendChild(span);
+      out.scrollTop = out.scrollHeight;
+    }
+
+    function setRunning(state) {
+      running = state;
+      runBtn.disabled = state;
+      stopBtn.disabled = !state;
+      statusEl.textContent = state ? "in esecuzione..." : "pronto";
+    }
+
+    async function runCommand(cmd) {
+      const trimmed = cmd.trim();
+      if (!trimmed || running) return;
+
+      history.unshift(trimmed);
+      histIdx = -1;
+      cmdInput.value = "";
+
+      appendLine(`\n$ ${trimmed}\n`, "meta");
+      setRunning(true);
+      abortCtrl = new AbortController();
+
+      try {
+        const resp = await fetch("/app/terminal/api/stream", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ cmd: trimmed }),
+          signal: abortCtrl.signal
+        });
+
+        if (!resp.ok) {
+          const errText = await resp.text();
+          appendLine(`[HTTP ${resp.status}] ${errText}\n`, "err");
+          return;
+        }
+
+        const reader = resp.body.getReader();
+        const decoder = new TextDecoder();
+        let buf = "";
+
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buf += decoder.decode(value, { stream: true });
+          const lines = buf.split("\n");
+          buf = lines.pop() || "";
+
+          for (const raw of lines) {
+            if (!raw.trim()) continue;
+            const msg = JSON.parse(raw);
+            if (msg.type === "out") appendLine(msg.data);
+            else if (msg.type === "err") appendLine(msg.data, "err");
+            else if (msg.type === "exit") {
+              appendLine(`[uscita: ${msg.code}]\n`, msg.code === 0 ? "meta" : "err");
+            }
+          }
+        }
+      } catch (err) {
+        if (err.name !== "AbortError") {
+          appendLine(`\n[errore richiesta: ${err.message}]\n`, "err");
+        }
+      } finally {
+        abortCtrl = null;
+        setRunning(false);
+        cmdInput.focus();
+      }
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      runCommand(cmdInput.value);
+    });
+
+    cmdInput.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowUp") {
+        if (history.length && histIdx < history.length - 1) {
+          histIdx++;
+          cmdInput.value = history[histIdx];
+          e.preventDefault();
+        }
+      } else if (e.key === "ArrowDown") {
+        if (histIdx > 0) {
+          histIdx--;
+          cmdInput.value = history[histIdx];
+          e.preventDefault();
+        } else if (histIdx === 0) {
+          histIdx = -1;
+          cmdInput.value = "";
+          e.preventDefault();
+        }
+      }
+    });
+
+    stopBtn.addEventListener("click", async () => {
+      if (!running) return;
+      try {
+        await fetch("/app/terminal/api", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "stop" })
+        });
+      } catch (_) {}
+      if (abortCtrl) abortCtrl.abort();
+    });
+
+    clearBtn.addEventListener("click", () => {
+      out.textContent = "";
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener("click", async () => {
+        if (abortCtrl) abortCtrl.abort();
+        try {
+          await fetch("/api/close", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ app: "terminal" })
+          });
+        } catch (_) {}
+        try {
+          window.close();
+        } catch (_) {}
+      });
+    }
+
+    document.querySelectorAll("button[data-cmd]").forEach((btn) => {
+      btn.addEventListener("click", () => runCommand(btn.dataset.cmd));
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "id": "terminal",
+  "title": "Terminal",
+  "icon": "icon.svg",
+  "entry": "index.html",
+  "window": {
+    "width": 900,
+    "height": 560
+  }
+}

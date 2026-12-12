@@ -1,29 +1,24 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <title>Minimalux OS</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minimalux Launcher</title>
+  <link rel="stylesheet" href="style.css?v=2" />
 </head>
 <body>
-    <div id="root-container">
-        <!-- SINISTRA: Desktop fisso e Workspace -->
-        <aside id="desktop-workspace">
-            <div class="desktop-header">MINIMALUX OS</div>
-            <!-- Le icone delle app verranno caricate dinamicamente qui -->
-            <div id="app-icons-container" class="icons-grid"></div>
-        </aside>
+  <div class="launcher">
+    <header class="top-bar">
+      <div>
+        <h1>MINIMALUX OS</h1>
+        <span class="subtitle">Wayland / Cog Launcher</span>
+      </div>
+      <div id="status-pill" class="status-pill">CONNESSO</div>
+    </header>
 
-        <!-- DESTRA: Pila verticale dinamica delle applicazioni aperte -->
-        <main id="app-stack">
-            <!-- Stato iniziale vuoto o di Benvenuto -->
-            <div class="welcome-screen">
-                <div class="welcome-title">WORKSPACE LIBERO</div>
-                <div class="welcome-subtitle">Seleziona un'app dal desktop a sinistra per aprirla.</div>
-            </div>
-        </main>
-    </div>
+    <main id="apps-grid" class="apps-grid"></main>
+  </div>
 
-    <script src="app.js"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
